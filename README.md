@@ -1,0 +1,7 @@
+# skfolio's portfolio test with pandas
+
+This replay calls `tests/test_portfolio/test_portfolio.py::test_portfolio_methods` from skfolio commit [c995dcd](https://github.com/skfolio/skfolio/tree/c995dcdba31c200b3b3fee73f7f5392c3c8a4596). It uses the original Portfolio class, local S&P 500 dataset, date filter and weights fixture. The test sorts an array obtained from the composition index to compare its asset names. The scope is this single assertion in this single test.
+
+The project files and fixtures come from that revision's source archive. Replay-specific additions are the dependency lock, this README, the `replay/` directory and a consumer-owned GitHub Actions workflow. The upstream project README is `README.rst`. The lock reconstructs a CPython 3.13 environment using dependencies available through October 21, 2026. The test runs without optional PyArrow and with pytest's multiprocessing and doctest defaults disabled for this single node.
+
+Commitkin builds and installs pandas from each producer snapshot using Meson. The workflow retains the exact Linux candidate wheel and installs it in a separate container for the one-line skfolio control. The control requests a writable copy before sorting, as in [skfolio PR 458](https://github.com/skfolio/skfolio/pull/458). [Original comparison of published pandas versions](https://github.com/skfolio/skfolio/pull/457#issuecomment-6342580704).

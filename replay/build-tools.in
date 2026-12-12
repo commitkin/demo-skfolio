@@ -1,0 +1,11 @@
+Cython==3.2.6
+meson==1.12.1
+meson-python==0.20.0
+ninja==1.13.2
+numpy==2.5.4
+packaging==26.3
+patchelf==0.17.2.4
+pyproject-metadata==0.12.1
+setuptools==80.9.0
+versioneer==0.30
+wheel==0.48.0
