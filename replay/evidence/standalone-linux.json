@@ -1,0 +1,74 @@
+[
+  {
+    "case": "published-base",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.0.6",
+    "git": "2905718b126579d2cf0fe5bae05bd75facb67d77",
+    "verified_files": 1516,
+    "wheel_sha256": "1e92d9fa834c7d877130027cddc0cad8dcff97c1f6cca26bd6310f847228b658",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 passed in 2.23s",
+    "error": null
+  },
+  {
+    "case": "published-candidate",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.1.0",
+    "git": "c6f46769b808eb60218189d089dd67841b44f1b9",
+    "verified_files": 1535,
+    "wheel_sha256": "de6d0fc96e8551b83f400bf212611a0b3a2b389594d20a2540dacc61b21e7bce",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 failed, 9 warnings in 1.81s",
+    "error": "ValueError: sort array is read-only"
+  },
+  {
+    "case": "parent",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.1.0.dev0+g1b89229",
+    "git": "1b89229d1c9fa5e81fc450d7f8b779f25d67b529",
+    "verified_files": 1514,
+    "wheel_sha256": "1488e62ba8b5aec6f1840af49654298d94350db60052a824e6013598012aa602",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 passed, 4 warnings in 2.23s",
+    "error": null
+  },
+  {
+    "case": "candidate",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.1.0.dev0+gb108e25",
+    "git": "b108e252ae6b89cbde809956befae361c6b7d906",
+    "verified_files": 1514,
+    "wheel_sha256": "74d89ec37f2d972262246b2435a147a33bd58a1c89bafcead84ae06a7963b9be",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 failed, 2 warnings in 1.56s",
+    "error": "ValueError: sort array is read-only"
+  },
+  {
+    "case": "candidate-retry",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.1.0.dev0+gb108e25",
+    "git": "b108e252ae6b89cbde809956befae361c6b7d906",
+    "verified_files": 1514,
+    "wheel_sha256": "74d89ec37f2d972262246b2435a147a33bd58a1c89bafcead84ae06a7963b9be",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 failed, 2 warnings in 2.47s",
+    "error": "ValueError: sort array is read-only"
+  },
+  {
+    "case": "control",
+    "python": "3.13.18",
+    "platform": "linux/x86_64",
+    "pandas": "3.1.0.dev0+gb108e25",
+    "git": "b108e252ae6b89cbde809956befae361c6b7d906",
+    "verified_files": 1514,
+    "wheel_sha256": "74d89ec37f2d972262246b2435a147a33bd58a1c89bafcead84ae06a7963b9be",
+    "dependencies_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0",
+    "pytest": "1 passed, 4 warnings in 2.92s",
+    "error": null
+  }
+]

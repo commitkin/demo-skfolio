@@ -37,3 +37,5 @@ python3 replay/reproduce.py ../skfolio-results
 ```
 
 The command runs the release wheels and builds both exact pandas snapshots from source. It installs each wheel in a fresh offline container, checks the dependency fingerprints and uses the very same merged wheel for the original test, retry and fixed test.
+
+[Verified standalone Linux x86-64 results for all six cases](replay/evidence/standalone-linux.json).
