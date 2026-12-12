@@ -1,0 +1,43 @@
+{
+  "check_run": 150407542996,
+  "github_app": "commitkin",
+  "github_app_id": 2043789,
+  "check_head": "7af38b3d5361b2c5ad775df841136bf731771f39",
+  "base": "18a46a892e7a98aeaf3df4875949e8246fdd1db6",
+  "candidate_merge": "2403b2d86a5a3ad632fcfedfdfc17f2365ed35ff",
+  "head_and_merge_tree": "03df783354bde6557dd5a77c3fcd8dec97c1f08c",
+  "consumer": "5fc4f7984c87ffc149cc64c09964625cefba309b",
+  "consumer_job": 150407559824,
+  "runner_version": "1.0.2",
+  "locked_version": "3.0.6",
+  "command": "python -m pytest -o addopts= --tb=short --disable-warnings -q tests/test_portfolio/test_portfolio.py::test_portfolio_methods",
+  "status": "regression",
+  "reason": "candidate_failed",
+  "evidence": {
+    "base": [
+      {
+        "status": "pass",
+        "artifact": "2cd2da4f33b4f85f6d9d89d7149f9dae8cee1e228d5a7a6ae98d55d440c799a8",
+        "installed": "2cd2da4f33b4f85f6d9d89d7149f9dae8cee1e228d5a7a6ae98d55d440c799a8",
+        "dependencies": "fbee0cc40f20d0c46921682f346f845bd07322c2d3c8806b8b89834903dd1646"
+      }
+    ],
+    "seconds": 228,
+    "candidate": [
+      {
+        "status": "fail",
+        "failure": "tests/test_portfolio/test_portfolio.py::test_portfolio_methods call ValueError: sort array is read-only [cf08dfbedc140fd10e5a7ee4416d48c4196b5bd3048db4402617b714601e564a]",
+        "artifact": "ba2fbcb81f7135cdc74d8a7b72f2ac1b783bad447afed5d0224c2b38d658cf1f",
+        "installed": "ba2fbcb81f7135cdc74d8a7b72f2ac1b783bad447afed5d0224c2b38d658cf1f",
+        "dependencies": "fbee0cc40f20d0c46921682f346f845bd07322c2d3c8806b8b89834903dd1646"
+      },
+      {
+        "status": "fail",
+        "failure": "tests/test_portfolio/test_portfolio.py::test_portfolio_methods call ValueError: sort array is read-only [cf08dfbedc140fd10e5a7ee4416d48c4196b5bd3048db4402617b714601e564a]",
+        "artifact": "ba2fbcb81f7135cdc74d8a7b72f2ac1b783bad447afed5d0224c2b38d658cf1f",
+        "installed": "ba2fbcb81f7135cdc74d8a7b72f2ac1b783bad447afed5d0224c2b38d658cf1f",
+        "dependencies": "fbee0cc40f20d0c46921682f346f845bd07322c2d3c8806b8b89834903dd1646"
+      }
+    ]
+  }
+}

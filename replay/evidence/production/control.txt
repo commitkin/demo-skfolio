@@ -1,0 +1,6 @@
+https://github.com/commitkin/demo-skfolio/actions/runs/48905591175/job/150407559824
+
+Control patch: names_2 = portfolio.composition.index.to_numpy() -> names_2 = portfolio.composition.index.to_numpy(copy=True)
+{"dependencies": {"cffi": "2.1.1", "clarabel": "0.11.1", "cloudpickle": "3.1.2", "cvxpy-base": "1.9.3", "iniconfig": "2.3.1", "joblib": "1.6.0", "narwhals": "2.27.1", "numpy": "2.5.4", "packaging": "26.3", "pip": "26.2.2", "plotly": "7.1.0", "pluggy": "1.7.0", "pycparser": "3.11", "pygments": "2.21.0", "pytest": "9.1.1", "python-dateutil": "3.0.0", "qdldl": "0.1.9.post1", "scikit-learn": "1.9.1", "scipy": "1.18.1", "six": "1.17.0", "skfolio": "1.9.11", "sparsediffpy": "0.6.1", "threadpoolctl": "3.7.0", "tzdata": "2026.5"}, "dependency_sha256": "b8d24d4ca73f4af9b2ca527801fb4adedc59b2cf002f710b3de496ef732071c0", "machine": "x86_64", "pandas": "3.1.0.dev0+gb108e25", "pandas_git": "b108e252ae6b89cbde809956befae361c6b7d906", "pandas_module": "/tmp/commitkin-venv/lib/python3.13/site-packages/pandas/__init__.py", "python": "3.13.18", "verified_files": 1514, "wheel_sha256": "ba2fbcb81f7135cdc74d8a7b72f2ac1b783bad447afed5d0224c2b38d658cf1f"}
+.                                                                        [100%]
+1 passed, 4 warnings in 0.50s

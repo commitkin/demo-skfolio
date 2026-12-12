@@ -1,0 +1,1 @@
+{"pandas_version": "3.1.0.dev0+gb108e25", "git": "b108e252ae6b89cbde809956befae361c6b7d906", "assets": 10, "dtype": "str", "storage": "python", "array_class": "StringArray", "to_numpy_writeable": false, "to_numpy_copy_true_writeable": true}

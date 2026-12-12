@@ -6,7 +6,15 @@ The project files and fixtures come from that revision's source archive. Replay-
 
 Commitkin builds and installs pandas from each producer snapshot using Meson. The workflow retains the exact Linux candidate wheel and installs it in a separate container for the one-line skfolio control. The control requests a writable copy before sorting, as in [skfolio PR 458](https://github.com/skfolio/skfolio/pull/458). [Original comparison of published pandas versions](https://github.com/skfolio/skfolio/pull/457#issuecomment-6342580704).
 
-## Results
+## Production Commitkin result
+
+[Open producer PR](https://github.com/commitkin/demo-pandas-index/pull/1) · [GitHub App check](https://github.com/commitkin/demo-pandas-index/pull/1/checks?check_run_id=150407542996) · [Downstream Actions job](https://github.com/commitkin/demo-skfolio/actions/runs/48905591175/job/150407559824)
+
+Commitkin reported `regression / candidate_failed` on PR head `7af38b3`. Its Linux runner built the [base](replay/evidence/production/base.txt) and candidate with the same dependencies. The base passed. Both [candidate](replay/evidence/production/candidate.txt) and [retry](replay/evidence/production/candidate-retry.txt) raised `ValueError: sort array is read-only` at `names_2.sort()`.
+
+A [separate container](replay/evidence/production/control.txt) installed the candidate wheel retained from the production check and ran the one-line skfolio repair. It passed with the same wheel SHA-256 and the same dependency content fingerprint. The tested merge tree matches the PR head tree. [Exact revisions, versions, fingerprints and verdict](replay/evidence/production/result.json).
+
+## Historical isolation
 
 | pandas input | skfolio test | Result |
 | --- | --- | --- |
