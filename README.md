@@ -5,3 +5,27 @@ This replay calls `tests/test_portfolio/test_portfolio.py::test_portfolio_method
 The project files and fixtures come from that revision's source archive. Replay-specific additions are the dependency lock, this README, the `replay/` directory and a consumer-owned GitHub Actions workflow. The upstream project README is `README.rst`. The lock reconstructs a CPython 3.13 environment using dependencies available through October 21, 2026. The test runs without optional PyArrow and with pytest's multiprocessing and doctest defaults disabled for this single node.
 
 Commitkin builds and installs pandas from each producer snapshot using Meson. The workflow retains the exact Linux candidate wheel and installs it in a separate container for the one-line skfolio control. The control requests a writable copy before sorting, as in [skfolio PR 458](https://github.com/skfolio/skfolio/pull/458). [Original comparison of published pandas versions](https://github.com/skfolio/skfolio/pull/457#issuecomment-6342580704).
+
+## Results
+
+| pandas input | skfolio test | Result |
+| --- | --- | --- |
+| [PyPI 3.0.6](https://pypi.org/project/pandas/3.0.6/) | Original | [Pass](replay/evidence/macos/pypi-3.0.6.txt) |
+| [PyPI 3.1.0](https://pypi.org/project/pandas/3.1.0/) | Original | [Read-only sort failure](replay/evidence/macos/pypi-3.1.0.txt) |
+| [Exact parent](https://github.com/pandas-dev/pandas/commit/1b89229d1c9fa5e81fc450d7f8b779f25d67b529) | Original | [Pass](replay/evidence/macos/parent.txt) |
+| [Merged PR 65994](https://github.com/pandas-dev/pandas/commit/b108e252ae6b89cbde809956befae361c6b7d906) | Original | [Read-only sort failure](replay/evidence/macos/candidate.txt), [same failure on reinstall](replay/evidence/macos/candidate-retry.txt) |
+| Same merged wheel | One-line `copy=True` fix | [Pass](replay/evidence/macos/control.txt) |
+
+The exact parent and merged snapshots isolate PR 65994 as sufficient to trigger this test failure in the reconstructed environment. These six runs used CPython 3.13.18 on macOS arm64. Each transcript identifies the imported pandas module, its Git revision, its wheel SHA-256, and a fingerprint of the other installed packages. All six fingerprints match. The merged, retry and control wheel digests also match.
+
+The [upstream archive digests](replay/upstream.json) pin both pandas snapshots and skfolio. Comparing the replay repos with those archives found 1,584 identical pandas package, Meson and build-input files at each revision and 504 identical skfolio source, test and configuration files. The source archives supply the package files. The demo adds archive-version metadata for Meson.
+
+## Reproduce
+
+Clone this consumer repository and run the following command with Python 3.12+ and Docker. Pass a new directory outside the checkout for source, wheels and six full test transcripts. On Apple Silicon Docker uses Linux x86-64 emulation.
+
+```sh
+python3 replay/reproduce.py ../skfolio-results
+```
+
+The command runs the release wheels and builds both exact pandas snapshots from source. It installs each wheel in a fresh offline container, checks the dependency fingerprints and uses the very same merged wheel for the original test, retry and fixed test.

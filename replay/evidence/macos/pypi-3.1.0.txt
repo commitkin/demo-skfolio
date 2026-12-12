@@ -1,0 +1,11 @@
+{"dependencies": {"cffi": "2.1.1", "clarabel": "0.11.1", "cloudpickle": "3.1.2", "cvxpy-base": "1.9.3", "iniconfig": "2.3.1", "joblib": "1.6.0", "narwhals": "2.27.1", "numpy": "2.5.4", "packaging": "26.3", "plotly": "7.1.0", "pluggy": "1.7.0", "pycparser": "3.11", "pygments": "2.21.0", "pytest": "9.1.1", "python-dateutil": "3.0.0", "qdldl": "0.1.9.post1", "scikit-learn": "1.9.1", "scipy": "1.18.1", "six": "1.17.0", "skfolio": "1.9.11", "sparsediffpy": "0.6.1", "threadpoolctl": "3.7.0", "tzdata": "2026.5"}, "dependency_sha256": "5f0f8585439df5e649a7ff9d64b3e795547ca86c37463d9e95e892ac34379fd9", "machine": "arm64", "pandas": "3.1.0", "pandas_git": "c6f46769b808eb60218189d089dd67841b44f1b9", "pandas_module": "<replay>/venv/lib/python3.13/site-packages/pandas/__init__.py", "python": "3.13.18", "verified_files": 1535, "wheel_sha256": "c1e084760f3b275eed5863407d025b933d25f3247515fcc84bf664405e8bb3d2"}
+$ python -m pytest -o addopts= --disable-warnings --tb=short -q tests/test_portfolio/test_portfolio.py::test_portfolio_methods
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_portfolio_methods ____________________________
+tests/test_portfolio/test_portfolio.py:320: in test_portfolio_methods
+    names_2.sort()
+E   ValueError: sort array is read-only
+=========================== short test summary info ============================
+FAILED tests/test_portfolio/test_portfolio.py::test_portfolio_methods - Value...
+1 failed, 9 warnings in 3.79s
